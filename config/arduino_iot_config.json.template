@@ -1,0 +1,13 @@
+{
+  "_comment": "Arduino IoT Cloud API Configuration - DO NOT COMMIT THIS FILE TO GIT",
+  "_instructions": "Get these from Arduino Cloud: https://cloud.arduino.cc/",
+  
+  "client_id": "YOUR_CLIENT_ID_HERE",
+  "client_secret": "YOUR_CLIENT_SECRET_HERE",
+  "thing_ids": [
+    "YOUR_THING_ID_1",
+    "YOUR_THING_ID_2"
+  ],
+  
+  "_note": "thing_ids is a list - add as many as you want to monitor"
+}

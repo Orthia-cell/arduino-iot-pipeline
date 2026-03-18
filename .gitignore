@@ -1,0 +1,37 @@
+# Secrets - NEVER commit
+credentials.json
+*.pem
+*.key
+.env
+
+# Config files with credentials
+config/arduino_iot_config.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
