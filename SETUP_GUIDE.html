@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino IoT Cloud API Setup Guide</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #00979d;
+            border-bottom: 3px solid #00979d;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #005c5f;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        h3 {
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .note {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        .step {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #00979d;
+        }
+        .step-number {
+            display: inline-block;
+            background: #00979d;
+            color: white;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        ul, ol {
+            margin: 10px 0 10px 20px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .field {
+            background: #e9ecef;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+            color: #6c757d;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #00979d;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Arduino IoT Cloud API Setup Guide</h1>
+        
+        <div class="warning">
+            <strong>⚠️ IMPORTANT:</strong> This guide is for setting up the Arduino IoT Cloud API integration. 
+            Keep your credentials secure and never commit them to version control.
+        </div>
+
+        <h2>Overview</h2>
+        <p>
+            This integration allows automated collection of sensor data from Arduino IoT Cloud devices 
+            (like the Load Tester_2 battery monitor) and storage of that data in GitHub repositories 
+            for analysis and reporting.
+        </p>
+
+        <h2>Prerequisites</h2>
+        <ul>
+            <li>Arduino IoT Cloud account with <strong>paid/premium plan</strong> (free accounts cannot generate API keys)</li>
+            <li>At least one device/Thing configured in Arduino IoT Cloud</li>
+            <li>Device must be online and sending data</li>
+        </ul>
+
+        <div class="note">
+            <strong>💡 Note:</strong> Free Arduino IoT Cloud accounts do not have API access. 
+            You need a paid plan to generate API keys.
+        </div>
+
+        <h2>Step-by-Step Setup</h2>
+
+        <div class="step">
+            <h3><span class="step-number">1</span> Log into Arduino IoT Cloud</h3>
+            <ol>
+                <li>Go to <a href="https://cloud.arduino.cc/" target="_blank">https://cloud.arduino.cc/</a></li>
+                <li>Log in with the account that owns the device(s) you want to monitor</li>
+                <li>Verify you can see your device in the Things list</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">2</span> Navigate to API Keys</h3>
+            <ol>
+                <li>In the left sidebar, look for <strong>"Integrations"</strong> or <strong>"API Keys"</strong></li>
+                <li>Click on <strong>"API Keys"</strong></li>
+                <li>If you don't see this option, your account may be on the free tier</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">3</span> Create a New API Key</h3>
+            <ol>
+                <li>Click the <strong>"Create API Key"</strong> button</li>
+                <li>Give it a descriptive name (e.g., "solarbatt", "battery-monitor", "iot-pipeline")</li>
+                <li>Select <strong>"API Key"</strong> (not "OAuth2 Application")</li>
+                <li>Click Create</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">4</span> Save Your Credentials</h3>
+            <p><strong>⚠️ CRITICAL:</strong> Arduino only shows the Client Secret once! Save it immediately.</p>
+            
+            <p>You will receive:</p>
+            <div class="field">Client ID: [YOUR_CLIENT_ID_HERE]</div>
+            <div class="field">Client Secret: [YOUR_CLIENT_SECRET_HERE]</div>
+            
+            <div class="warning">
+                <strong>Save these somewhere secure immediately!</strong> 
+                If you lose the Client Secret, you'll need to regenerate it or create a new API key.
+            </div>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">5</span> Get Your Thing ID</h3>
+            <ol>
+                <li>Go to <strong>Things</strong> in the Arduino Cloud sidebar</li>
+                <li>Click on your device (e.g., "Load Tester_2")</li>
+                <li>Click on the <strong>"Metadata"</strong> or <strong>"Info"</strong> tab</li>
+                <li>Copy the <strong>Thing ID</strong> (looks like: <code>37cd8c67-7ebf-401f-a88e-321c9a285c4a</code>)</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">6</span> Configure the Pipeline</h3>
+            <p>Create or edit the configuration file at:</p>
+            <pre><code>arduino-iot-pipeline/config/arduino_iot_config.json</code></pre>
+            
+            <p>Content:</p>
+            <pre><code>{
+  "client_id": "[YOUR_CLIENT_ID_HERE]",
+  "client_secret": "[YOUR_CLIENT_SECRET_HERE]",
+  "thing_ids": ["[YOUR_THING_ID_HERE]"]
+}</code></pre>
+            
+            <div class="note">
+                Replace the bracketed placeholders with your actual credentials.
+                You can monitor multiple devices by adding multiple Thing IDs to the array.
+            </div>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">7</span> Test the Connection</h3>
+            <p>Run the test script to verify everything works:</p>
+            <pre><code>cd arduino-iot-pipeline
+python3 scripts/arduino_collector.py</code></pre>
+            
+            <p>Expected output:</p>
+            <pre><code>✅ Successfully initialized collector
+
+📡 Fetching things...
+Found X thing(s):
+  - [Your Device Name] (ID: [Your Thing ID])
+
+⚡ Getting voltage reading...
+  Current voltage: XX.XXV
+  Last updated: [timestamp]</code></pre>
+        </div>
+
+        <h2>Troubleshooting</h2>
+
+        <h3>"Failed to get access token" Error</h3>
+        <ul>
+            <li>Verify your Client ID and Client Secret are correct (no extra spaces)</li>
+            <li>Ensure your Arduino account has API access (paid plan)</li>
+            <li>Check that the API key is active (not revoked or expired)</li>
+        </ul>
+
+        <h3>"Unauthorized" Error</h3>
+        <ul>
+            <li>The API key may not have access to the specific Thing</li>
+            <li>Verify the Thing ID is correct</li>
+            <li>Ensure the device is online and owned by the same account</li>
+        </ul>
+
+        <h3>"Method Not Allowed" (405) Error</h3>
+        <ul>
+            <li>This is a known issue with the official Arduino Python client library</li>
+            <li>The updated script uses direct HTTP requests instead of the library</li>
+            <li>If you see this error, ensure you're using the latest version of <code>arduino_collector.py</code></li>
+        </ul>
+
+        <h2>Security Best Practices</h2>
+
+        <table>
+            <tr>
+                <th>Practice</th>
+                <th>Why</th>
+            </tr>
+            <tr>
+                <td>Never commit credentials to Git</td>
+                <td>Prevent exposure in version control history</td>
+            </tr>
+            <tr>
+                <td>Use .gitignore for config files</td>
+                <td>Automatically exclude sensitive files</td>
+            </tr>
+            <tr>
+                <td>Rotate credentials every 90 days</td>
+                <td>Limit exposure if credentials leak</td>
+            </tr>
+            <tr>
+                <td>Regenerate secret if exposed</td>
+                <td>Immediately invalidate leaked credentials</td>
+            </tr>
+            <tr>
+                <td>Use account-level API keys</td>
+                <td>Works for all devices under that account</td>
+            </tr>
+        </table>
+
+        <h2>File Structure</h2>
+        <pre><code>arduino-iot-pipeline/
+├── config/
+│   ├── arduino_iot_config.json          # Your credentials (gitignored)
+│   └── arduino_iot_config.json.template # Template for new setups
+├── scripts/
+│   ├── arduino_collector.py             # Main data collector
+│   ├── run_pipeline.py                  # Pipeline orchestrator
+│   ├── report_generator.py              # Markdown report generator
+│   └── git_publisher.py                 # GitHub publishing
+├── reports/                             # Generated reports
+└── requirements.txt                     # Python dependencies</code></pre>
+
+        <h2>Automation Setup</h2>
+        
+        <div class="success">
+            <strong>✅ Once configured, the pipeline can run automatically via cron jobs:</strong>
+            <ul>
+                <li>Hourly data collection</li>
+                <li>Daily reports with voltage analysis</li>
+                <li>Automatic GitHub commits</li>
+            </ul>
+        </div>
+
+        <h2>API Reference</h2>
+        
+        <h3>Key Endpoints Used</h3>
+        <ul>
+            <li><code>POST /iot/v1/clients/token</code> — OAuth2 authentication</li>
+            <li><code>GET /iot/v2/things</code> — List all Things</li>
+            <li><code>GET /iot/v2/things/{id}/properties</code> — Get device properties</li>
+            <li><code>GET /iot/v2/things/{id}/properties/{prop_id}</code> — Get specific property data</li>
+        </ul>
+
+        <h3>Data Types</h3>
+        <ul>
+            <li><code>ELECTRIC_POTENTIAL</code> — Voltage readings (volts)</li>
+            <li><code>TEMPERATURE</code> — Temperature readings</li>
+            <li><code>FLOAT</code> — Generic numeric values</li>
+        </ul>
+
+        <hr>
+        
+        <div class="note">
+            <strong>📅 Document Version:</strong> March 30, 2026<br>
+            <strong>🔗 Arduino IoT Cloud:</strong> <a href="https://cloud.arduino.cc/" target="_blank">https://cloud.arduino.cc/</a><br>
+            <strong>📚 Arduino API Docs:</strong> <a href="https://www.arduino.cc/reference/en/iot/api/" target="_blank">https://www.arduino.cc/reference/en/iot/api/</a>
+        </div>
+    </div>
+</body>
+</html>
